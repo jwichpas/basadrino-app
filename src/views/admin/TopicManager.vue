@@ -20,14 +20,19 @@ const form = ref({
 
 const fetchInitialData = async () => {
   loading.value = true
-  const [topRes, couRes] = await Promise.all([
-    supabase.from('topics').select('*, courses(name)').order('name', { ascending: true }),
-    supabase.from('courses').select('id, name').order('name', { ascending: true })
-  ])
-  
-  if (topRes.data) topics.value = topRes.data
-  if (couRes.data) courses.value = couRes.data
-  loading.value = false
+  try {
+    const [topRes, couRes] = await Promise.all([
+      supabase.from('topics').select('*, courses(name)').order('name', { ascending: true }),
+      supabase.from('courses').select('id, name').order('name', { ascending: true })
+    ])
+    
+    if (topRes.data) topics.value = topRes.data
+    if (couRes.data) courses.value = couRes.data
+  } catch (err) {
+    console.error('Error fetching data:', err)
+  } finally {
+    loading.value = false
+  }
 }
 
 onMounted(fetchInitialData)

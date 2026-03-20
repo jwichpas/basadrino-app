@@ -28,16 +28,21 @@ const filteredTopicsForForm = computed(() => {
 
 const fetchInitialData = async () => {
   loading.value = true
-  const [subRes, topRes, couRes] = await Promise.all([
-    supabase.from('subtopics').select('*, topics(name, courses(name))').order('order_index', { ascending: true }),
-    supabase.from('topics').select('id, course_id, name').order('name', { ascending: true }),
-    supabase.from('courses').select('id, name').order('name', { ascending: true })
-  ])
-  
-  if (subRes.data) subtopics.value = subRes.data
-  if (topRes.data) topics.value = topRes.data
-  if (couRes.data) courses.value = couRes.data
-  loading.value = false
+  try {
+    const [subRes, topRes, couRes] = await Promise.all([
+      supabase.from('subtopics').select('*, topics(name, courses(name))').order('order_index', { ascending: true }),
+      supabase.from('topics').select('id, course_id, name').order('name', { ascending: true }),
+      supabase.from('courses').select('id, name').order('name', { ascending: true })
+    ])
+    
+    if (subRes.data) subtopics.value = subRes.data
+    if (topRes.data) topics.value = topRes.data
+    if (couRes.data) courses.value = couRes.data
+  } catch (err) {
+    console.error('Error fetching data:', err)
+  } finally {
+    loading.value = false
+  }
 }
 
 onMounted(fetchInitialData)

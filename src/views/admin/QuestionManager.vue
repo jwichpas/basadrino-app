@@ -56,26 +56,32 @@ const filteredSubtopicsForForm = computed(() =>
 
 const fetchInitialData = async () => {
   loading.value = true
-  const [queRes, topRes, couRes, subRes] = await Promise.all([
-    supabase.from('questions').select('*, courses(name), topics(name), subtopics(name)').eq('status', activeStatus.value).order('created_at', { ascending: false }),
-    supabase.from('topics').select('id, course_id, name').order('name', { ascending: true }),
-    supabase.from('courses').select('id, name').order('name', { ascending: true }),
-    supabase.from('subtopics').select('id, topic_id, name').order('name', { ascending: true })
-  ])
-  if (queRes.data) questions.value = queRes.data
-  if (topRes.data) topics.value = topRes.data
-  if (couRes.data) courses.value = couRes.data
-  if (subRes.data) subtopics.value = subRes.data
-  loading.value = false
+  try {
+    const [queRes, topRes, couRes, subRes] = await Promise.all([
+      supabase.from('questions').select('*, courses(name), topics(name), subtopics(name)').eq('status', activeStatus.value).order('created_at', { ascending: false }),
+      supabase.from('topics').select('id, course_id, name').order('name', { ascending: true }),
+      supabase.from('courses').select('id, name').order('name', { ascending: true }),
+      supabase.from('subtopics').select('id, topic_id, name').order('name', { ascending: true })
+    ])
+    if (queRes.data) questions.value = queRes.data
+    if (topRes.data) topics.value = topRes.data
+    if (couRes.data) courses.value = couRes.data
+    if (subRes.data) subtopics.value = subRes.data
+  } catch (err) {
+    console.error('Error fetching data:', err)
+  } finally {
+    loading.value = false
+  }
 }
 
 watch(activeStatus, fetchInitialData)
 
 onMounted(async () => {
-  if (props.initialStatus) {
+  if (props.initialStatus && props.initialStatus !== activeStatus.value) {
     activeStatus.value = props.initialStatus
+  } else {
+    await fetchInitialData()
   }
-  await fetchInitialData()
 })
 
 const openCreateModal = () => {
@@ -299,7 +305,7 @@ const saveQuestion = async () => {
 </template>
 
 <style scoped>
-@reference "@/assets/main.css";
+@reference "../../assets/main.css";
 
 label { @apply block text-sm font-bold text-slate-700 mb-1.5; }
 input, select, textarea { 

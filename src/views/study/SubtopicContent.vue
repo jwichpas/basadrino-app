@@ -48,88 +48,92 @@ const loadContent = async () => {
   selectedAnswers.value = {}
   showResults.value = {}
 
-  if (subtopicId) {
-    const { data } = await supabase
-      .from('subtopics')
-      .select('*, topics(name, courses(name))')
-      .eq('id', subtopicId)
-      .single()
+  try {
+    if (subtopicId) {
+      const { data } = await supabase
+        .from('subtopics')
+        .select('*, topics(name, courses(name))')
+        .eq('id', subtopicId)
+        .single()
 
-    if (data) {
-      const d = data as unknown as { 
-        id: string; 
-        name: string; 
-        content: string | null; 
-        topics: { name: string; courses: { name: string } } 
+      if (data) {
+        const d = data as unknown as { 
+          id: string; 
+          name: string; 
+          content: string | null; 
+          topics: { name: string; courses: { name: string } } 
+        }
+        item.value = {
+          id: d.id,
+          name: d.name,
+          content: d.content || '',
+          parent_name: d.topics?.name,
+          grandparent_name: d.topics?.courses?.name
+        }
       }
-      item.value = {
-        id: d.id,
-        name: d.name,
-        content: d.content || '',
-        parent_name: d.topics?.name,
-        grandparent_name: d.topics?.courses?.name
+
+      // Fetch questions linked to this subtopic OR to its parent topic
+      const { data: qData } = await supabase
+        .from('questions')
+        .select('id, question_text, options, correct_option_index, explanation')
+        .eq('status', 'approved')
+        .or(`subtopic_id.eq.${subtopicId},and(topic_id.eq.${topicId},subtopic_id.is.null)`)
+
+      if (qData) questions.value = qData
+
+    } else if (topicId) {
+      const { data } = await supabase
+        .from('topics')
+        .select('*, courses(name)')
+        .eq('id', topicId)
+        .single()
+
+      if (data) {
+        const d = data as unknown as {
+          id: string;
+          name: string;
+          content: string | null;
+          courses: { name: string }
+        }
+        item.value = {
+          id: d.id,
+          name: d.name,
+          content: d.content || '',
+          parent_name: d.courses?.name
+        }
       }
+
+      // Fetch questions linked to this topic (without a specific subtopic)
+      const { data: qData } = await supabase
+        .from('questions')
+        .select('id, question_text, options, correct_option_index, explanation')
+        .eq('status', 'approved')
+        .eq('topic_id', topicId)
+        .is('subtopic_id', null)
+
+      if (qData) questions.value = qData
     }
 
-    // Fetch questions linked to this subtopic OR to its parent topic
-    const { data: qData } = await supabase
-      .from('questions')
-      .select('id, question_text, options, correct_option_index, explanation')
-      .eq('status', 'approved')
-      .or(`subtopic_id.eq.${subtopicId},and(topic_id.eq.${topicId},subtopic_id.is.null)`)
+    if (item.value && authStore.user) {
+      const userId = authStore.user.id
 
-    if (qData) questions.value = qData
+      const progQuery = supabase.from('user_progress').select('completed').eq('user_id', userId)
+      if (subtopicId) progQuery.eq('subtopic_id', subtopicId)
+      else progQuery.eq('topic_id', topicId)
+      const { data: prog } = await progQuery.maybeSingle()
+      if (prog) isCompleted.value = prog.completed
 
-  } else if (topicId) {
-    const { data } = await supabase
-      .from('topics')
-      .select('*, courses(name)')
-      .eq('id', topicId)
-      .single()
-
-    if (data) {
-      const d = data as unknown as {
-        id: string;
-        name: string;
-        content: string | null;
-        courses: { name: string }
-      }
-      item.value = {
-        id: d.id,
-        name: d.name,
-        content: d.content || '',
-        parent_name: d.courses?.name
-      }
+      const noteQuery = supabase.from('user_notes').select('note_content').eq('user_id', userId)
+      if (subtopicId) noteQuery.eq('subtopic_id', subtopicId)
+      else noteQuery.eq('topic_id', topicId)
+      const { data: note } = await noteQuery.maybeSingle()
+      if (note) noteContent.value = note.note_content
     }
-
-    // Fetch questions linked to this topic (without a specific subtopic)
-    const { data: qData } = await supabase
-      .from('questions')
-      .select('id, question_text, options, correct_option_index, explanation')
-      .eq('status', 'approved')
-      .eq('topic_id', topicId)
-      .is('subtopic_id', null)
-
-    if (qData) questions.value = qData
+  } catch (err) {
+    console.error('Error loading content:', err)
+  } finally {
+    loading.value = false
   }
-
-  if (item.value && authStore.user) {
-    const userId = authStore.user.id
-
-    const progQuery = supabase.from('user_progress').select('completed').eq('user_id', userId)
-    if (subtopicId) progQuery.eq('subtopic_id', subtopicId)
-    else progQuery.eq('topic_id', topicId)
-    const { data: prog } = await progQuery.maybeSingle()
-    if (prog) isCompleted.value = prog.completed
-
-    const noteQuery = supabase.from('user_notes').select('note_content').eq('user_id', userId)
-    if (subtopicId) noteQuery.eq('subtopic_id', subtopicId)
-    else noteQuery.eq('topic_id', topicId)
-    const { data: note } = await noteQuery.maybeSingle()
-    if (note) noteContent.value = note.note_content
-  }
-
-  loading.value = false
 }
 
 watch(() => [route.params.subtopicId, route.params.topicId], loadContent)
@@ -185,7 +189,17 @@ const correctCount = computed(() =>
     <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
   </div>
 
-  <div v-else-if="item" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-8">
+  <div v-else-if="!item" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
+    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-50 text-red-500 mb-4">
+      <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+    </div>
+    <h2 class="text-2xl font-bold text-gray-800 mb-2">Contenido no encontrado</h2>
+    <p class="text-gray-500 max-w-md mx-auto">No pudimos cargar este tema o no existe. Por favor, selecciona otro tema desde el menú lateral.</p>
+  </div>
+
+  <div v-else class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-8">
 
     <!-- Header -->
     <div>

@@ -21,13 +21,18 @@ const form = ref({
 
 const fetchCourses = async () => {
   loading.value = true
-  const { data } = await supabase
-    .from('courses')
-    .select('*')
-    .order('created_at', { ascending: true })
-  
-  if (data) courses.value = data
-  loading.value = false
+  try {
+    const { data } = await supabase
+      .from('courses')
+      .select('*')
+      .order('created_at', { ascending: true })
+    
+    if (data) courses.value = data
+  } catch (err) {
+    console.error('Error fetching courses:', err)
+  } finally {
+    loading.value = false
+  }
 }
 
 onMounted(fetchCourses)

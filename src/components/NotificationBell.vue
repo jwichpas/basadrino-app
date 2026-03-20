@@ -54,9 +54,11 @@ const markRead = async (n: Notification) => {
     }
     unreadCount.value = Math.max(0, unreadCount.value - 1)
   }
-  
-  if (n.link) {
-    isOpen.value = false
+  isOpen.value = false
+
+  if (n.type === 'question_pending') {
+    router.push({ path: '/admin', query: { tab: 'questions', status: 'pending' } })
+  } else if (n.link) {
     router.push(n.link)
   }
 }

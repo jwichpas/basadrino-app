@@ -171,7 +171,7 @@ watch(() => route.params.subtopicId, () => {
       </div>
 
       <!-- Empty state -->
-      <div v-if="!route.params.subtopicId" class="flex-1 flex flex-col items-center justify-center text-center p-8">
+      <div v-if="!route.params.subtopicId && !route.params.topicId" class="flex-1 flex flex-col items-center justify-center text-center p-8">
         <div class="w-16 h-16 md:w-20 md:h-20 bg-blue-50 rounded-full flex items-center justify-center mb-4 md:mb-6">
           <BookOpenIcon class="w-8 h-8 md:w-10 md:h-10 text-blue-500" />
         </div>

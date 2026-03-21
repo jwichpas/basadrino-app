@@ -24,13 +24,18 @@ const questionCount = ref(10)
 
 const fetchSyllabusForPractice = async () => {
   loading.value = true
-  const { data } = await supabase
-    .from('courses')
-    .select(`id, name, topics ( id, name )`)
-    .order('created_at', { ascending: true })
+  try {
+    const { data } = await supabase
+      .from('courses')
+      .select(`id, name, topics ( id, name )`)
+      .order('created_at', { ascending: true })
 
-  if (data) courses.value = data as unknown as Course[]
-  loading.value = false
+    if (data) courses.value = data as unknown as Course[]
+  } catch (err) {
+    console.error('Error fetching courses:', err)
+  } finally {
+    loading.value = false
+  }
 }
 
 onMounted(fetchSyllabusForPractice)
@@ -42,30 +47,35 @@ const startQuiz = async () => {
   }
   loading.value = true
 
-  const { data } = await supabase
-    .from('questions')
-    .select('*')
-    .eq('status', 'approved')
-    .in('course_id', selectedCourses.value)
-    .limit(100)
+  try {
+    const { data } = await supabase
+      .from('questions')
+      .select('*')
+      .eq('status', 'approved')
+      .in('course_id', selectedCourses.value)
+      .limit(100)
 
-  if (data && data.length > 0) {
-    const shuffled = data.sort(() => 0.5 - Math.random())
-    const selected = shuffled.slice(0, Math.min(questionCount.value, shuffled.length))
-    practiceStore.setupQuiz(
-      selected.map((q: { id: string; question_text: string; options: string[]; correct_option_index: number; explanation: string }) => ({
-        id: q.id,
-        question_text: q.question_text,
-        options: q.options,
-        correct_option_index: q.correct_option_index,
-        explanation: q.explanation || '',
-      }))
-    )
-    router.push('/practice/quiz')
-  } else {
-    alert('No hay preguntas en los cursos seleccionados. Agrega preguntas desde el panel Admin.')
+    if (data && data.length > 0) {
+      const shuffled = data.sort(() => 0.5 - Math.random())
+      const selected = shuffled.slice(0, Math.min(questionCount.value, shuffled.length))
+      practiceStore.setupQuiz(
+        selected.map((q: { id: string; question_text: string; options: string[]; correct_option_index: number; explanation: string }) => ({
+          id: q.id,
+          question_text: q.question_text,
+          options: q.options,
+          correct_option_index: q.correct_option_index,
+          explanation: q.explanation || '',
+        }))
+      )
+      router.push('/practice/quiz')
+    } else {
+      alert('No hay preguntas en los cursos seleccionados. Agrega preguntas desde el panel Admin.')
+    }
+  } catch (err) {
+    console.error('Error starting quiz:', err)
+  } finally {
+    loading.value = false
   }
-  loading.value = false
 }
 
 const toggleCourseSelection = (id: string) => {

@@ -79,7 +79,7 @@ const formatTime = (s: number) => `${Math.floor(s / 60)}:${(s % 60 < 10 ? '0' : 
 
     <!-- Question Card -->
     <div class="bg-white rounded-2xl sm:rounded-3xl shadow-lg border border-gray-100 p-5 sm:p-10 flex-grow mb-6 flex flex-col justify-center">
-      <h2 class="text-base sm:text-xl md:text-2xl font-extrabold text-gray-800 leading-snug mb-6 sm:mb-10">
+      <h2 class="text-base sm:text-xl md:text-2xl font-extrabold text-gray-800 leading-snug mb-6 sm:mb-10 whitespace-pre-wrap">
         {{ currentQuestion.question_text }}
       </h2>
 
@@ -89,19 +89,21 @@ const formatTime = (s: number) => `${Math.floor(s / 60)}:${(s % 60 < 10 ? '0' : 
           :key="idx"
           @click="selectOption(idx)"
           :class="[
-            'group flex items-center p-4 sm:p-5 rounded-xl sm:rounded-2xl border-2 text-left transition-all active:scale-[0.98]',
+            'group flex items-start p-4 sm:p-5 rounded-xl sm:rounded-2xl border-2 text-left transition-all active:scale-[0.98]',
             selectedOption === idx
               ? 'border-blue-600 bg-blue-50/60 ring-2 ring-blue-400/20'
               : 'border-transparent bg-gray-50 hover:bg-white hover:border-gray-200 hover:shadow-md'
           ]"
         >
           <div :class="[
-            'w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center mr-3 sm:mr-4 font-black text-sm sm:text-base flex-shrink-0 transition-colors',
+            'w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center mr-3 sm:mr-4 font-black text-sm sm:text-base flex-shrink-0 transition-colors mt-0.5',
             selectedOption === idx ? 'bg-blue-600 text-white shadow-md' : 'bg-white text-blue-600 border border-blue-100 shadow-sm'
           ]">
             {{ String.fromCharCode(65 + idx) }}
           </div>
-          <span class="text-sm sm:text-base font-semibold" :class="selectedOption === idx ? 'text-blue-900' : 'text-gray-700'">{{ option }}</span>
+          <span class="text-sm sm:text-base font-semibold flex-1 leading-snug" :class="selectedOption === idx ? 'text-blue-900' : 'text-gray-700'">
+            {{ option }}
+          </span>
           <CheckCircleIcon v-if="selectedOption === idx" class="ml-auto flex-shrink-0 w-5 h-5 text-blue-500" />
         </button>
       </div>

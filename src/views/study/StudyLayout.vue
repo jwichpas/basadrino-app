@@ -161,9 +161,9 @@ watch(() => route.params.subtopicId, () => {
     <!-- Content Area -->
     <main class="flex-1 overflow-y-auto bg-white flex flex-col relative">
       <!-- Mobile top bar inside study view -->
-      <div class="md:hidden sticky top-0 z-10 bg-white border-b border-gray-200 px-4 py-3 flex items-center gap-3 shadow-sm">
-        <button @click="sidebarOpen = true" class="p-2 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors">
-          <MenuIcon class="w-5 h-5" />
+      <div class="md:hidden sticky top-0 z-10 bg-white border-b border-gray-200 px-3 py-2 flex items-center gap-2 shadow-sm">
+        <button @click="sidebarOpen = true" class="p-1.5 rounded-md bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors">
+          <MenuIcon class="w-4 h-4" />
         </button>
         <span class="text-sm font-bold text-gray-700 truncate">
           {{ route.params.subtopicId ? 'Contenido' : 'Modo Estudio' }}

@@ -49,6 +49,8 @@ export default defineNuxtConfig({
 
   // Supabase configuration
   supabase: {
+    url: process.env.SUPABASE_URL || process.env.NUXT_PUBLIC_SUPABASE_URL || process.env.VITE_SUPABASE_URL,
+    key: process.env.SUPABASE_KEY || process.env.NUXT_PUBLIC_SUPABASE_KEY || process.env.VITE_SUPABASE_ANON_KEY,
     redirectOptions: {
       login: '/login',
       callback: '/confirm',

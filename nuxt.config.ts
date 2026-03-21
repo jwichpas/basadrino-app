@@ -16,12 +16,12 @@ export default defineNuxtConfig({
       background_color: '#ffffff',
       icons: [
         {
-          src: 'https://qsxbxzqqjhvozixaxkaa.supabase.co/storage/v1/object/public/datos/2026-03-21%20152838.png',
+          src: '/og-image.png',
           sizes: '192x192',
           type: 'image/png',
         },
         {
-          src: 'https://qsxbxzqqjhvozixaxkaa.supabase.co/storage/v1/object/public/datos/2026-03-21%20152838.png',
+          src: '/og-image.png',
           sizes: '512x512',
           type: 'image/png',
           purpose: 'any maskable',

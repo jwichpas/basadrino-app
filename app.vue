@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const supabase = useSupabaseClient()
-const authStore = useAuthStore()
 const route = useRoute()
+const authStore = useAuthStore()
 const mobileMenuOpen = ref(false)
 
 // In Nuxt, auto-imports are available for composables like ref, onMounted, useRoute, etc.

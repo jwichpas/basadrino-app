@@ -1,5 +1,9 @@
 export default defineNuxtRouteMiddleware(async (to) => {
-  const authStore = useAuthStore()
+  // Guard against server-side execution if SSR is disabled or during prerendering
+  if (process.server) return
+
+  const { $pinia } = useNuxtApp()
+  const authStore = useAuthStore($pinia)
   
   // Ensure auth is initialized
   if (!authStore.isInitialized) {

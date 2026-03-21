@@ -34,7 +34,7 @@ export default defineNuxtConfig({
       ]
     },
     workbox: {
-      navigateFallback: '/'
+      navigateFallback: '/index.html'
     },
     devOptions: {
       enabled: true,
@@ -80,12 +80,12 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: 'Estudia el temario oficial, practica con preguntas tipo examen y gestiona el contenido para el examen de admisión de la UNJBG.' },
         { name: 'format-detection', content: 'telephone=no' },
-        // Open Graph / Facebook
+        // [EDITABLE] TÍTULO Y DESCRIPCIÓN PARA REDES SOCIALES (Open Graph)
         { property: 'og:type', content: 'website' },
         { property: 'og:title', content: 'Basadrino — Simulador de Admisión UNJBG' },
         { property: 'og:description', content: 'Estudia el temario oficial, practica con preguntas tipo examen y gestiona el contenido para el examen de admisión de la UNJBG.' },
-        { property: 'og:image', content: '/og-image.png' },
-        // Twitter
+        { property: 'og:image', content: '/og-image.png' }, // [EDITABLE] Imagen de previsualización
+        // [EDITABLE] TÍTULO Y DESCRIPCIÓN PARA TWITTER
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:title', content: 'Basadrino — Simulador de Admisión UNJBG' },
         { name: 'twitter:description', content: 'Estudia el temario oficial, practica con preguntas tipo examen y gestiona el contenido para el examen de admisión de la UNJBG.' },

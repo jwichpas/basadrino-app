@@ -27,7 +27,7 @@ const handleLogout = async () => {
   <div class="min-h-screen bg-slate-50 flex flex-col" style="font-family: 'Inter', system-ui, sans-serif;">
 
     <!-- ── Navbar ── -->
-    <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200 shadow-sm" :class="{ 'hidden md:block': route.path.startsWith('/study') || route.path.startsWith('/practice/quiz') }">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16">
 

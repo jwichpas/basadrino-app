@@ -32,39 +32,43 @@ const sidebarOpen = ref(false)
 
 const fetchSyllabus = async () => {
   loading.value = true
-  const { data } = await supabase
-    .from('courses')
-    .select(`
-      id, name,
-      topics (
-        id, name, order_index,
-        subtopics (
-          id, name, order_index
+  try {
+    const { data } = await supabase
+      .from('courses')
+      .select(`
+        id, name,
+        topics (
+          id, name, order_index,
+          subtopics (
+            id, name, order_index
+          )
         )
-      )
-    `)
-    .order('created_at', { ascending: true })
+      `)
+      .order('created_at', { ascending: true })
 
-  if (data) {
-    data.forEach((c) => {
-      const course = c as unknown as Course
-      course.topics?.sort((a, b) => (a.order_index ?? 0) - (b.order_index ?? 0))
-      course.topics?.forEach((t) => t.subtopics?.sort((a, b) => (a.order_index ?? 0) - (b.order_index ?? 0)))
-    })
-    courses.value = data as unknown as Course[]
+    if (data) {
+      data.forEach((c) => {
+        const course = c as unknown as Course
+        course.topics?.sort((a, b) => (a.order_index ?? 0) - (b.order_index ?? 0))
+        course.topics?.forEach((t) => t.subtopics?.sort((a, b) => (a.order_index ?? 0) - (b.order_index ?? 0)))
+      })
+      courses.value = data as unknown as Course[]
+    }
+
+    if (authStore.user) {
+      const { data: prog } = await supabase
+        .from('user_progress')
+        .select('subtopic_id')
+        .eq('user_id', authStore.user.id)
+        .eq('completed', true)
+
+      if (prog) userProgress.value = new Set(prog.map((p) => p.subtopic_id as string))
+    }
+  } catch (err) {
+    console.error('Error fetching syllabus:', err)
+  } finally {
+    loading.value = false
   }
-
-  if (authStore.user) {
-    const { data: prog } = await supabase
-      .from('user_progress')
-      .select('subtopic_id')
-      .eq('user_id', authStore.user.id)
-      .eq('completed', true)
-
-    if (prog) userProgress.value = new Set(prog.map((p) => p.subtopic_id as string))
-  }
-
-  loading.value = false
 }
 
 onMounted(fetchSyllabus)

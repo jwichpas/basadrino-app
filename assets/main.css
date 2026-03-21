@@ -1,0 +1,223 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Solid Color Palette - No Gradients */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+
+  --color-success-500: #22c55e;
+  --color-success-600: #16a34a;
+
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+
+  --color-success-50: #f0fdf4;
+  --color-success-100: #dcfce7;
+  --color-success-200: #bbf7d0;
+  --color-success-300: #86efac;
+  --color-success-400: #4ade80;
+  --color-success-700: #15803d;
+
+  --color-danger-50: #fef2f2;
+  --color-danger-100: #fee2e2;
+  --color-danger-200: #fecaca;
+  --color-danger-300: #fca5a5;
+  --color-danger-400: #f87171;
+
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-200: #fde68a;
+  --color-warning-400: #fbbf24;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+
+  --color-info-50: #f0f9ff;
+  --color-info-100: #e0f2fe;
+  --color-info-500: #0ea5e9;
+  --color-info-600: #0284c7;
+  --color-info-700: #0369a1;
+
+  --color-surface: #f8fafc;
+  --color-surface-card: #ffffff;
+  --color-border: #e2e8f0;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+
+  /* Keyframes for Micro-animations */
+  --animate-fade-in-up: fade-in-up 0.4s ease-out forwards;
+  --animate-pop-in: pop-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  --animate-pulse-ring: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+
+  @keyframes fade-in-up {
+    0% {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pop-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
+    }
+    70% {
+      transform: scale(1);
+      box-shadow: 0 0 0 10px rgba(37, 99, 235, 0);
+    }
+    100% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+    }
+  }
+}
+
+/* ───────────────────────────────────────────
+   Global design tokens & base styles
+─────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-surface);
+  color: #1e293b;
+  overflow-x: hidden;
+}
+
+/* Headings use the display font */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Smooth transitions globally */
+a,
+button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Bottom nav safe area for mobile */
+@media (max-width: 768px) {
+  main > * {
+    padding-bottom: 5.5rem;
+  }
+}
+
+/* ───────────────────────────────────────────
+   Utility Classes for Premium UI
+─────────────────────────────────────────── */
+.card {
+  @apply bg-white rounded-3xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition-shadow duration-300;
+}
+
+.btn-primary {
+  @apply bg-primary-600 text-white font-bold rounded-2xl py-3 px-6 shadow-[0_4px_0_0_#1d4ed8] active:translate-y-1 active:shadow-none hover:bg-primary-500 transition-all uppercase tracking-wide;
+}
+
+.btn-secondary {
+  @apply bg-slate-100 text-slate-700 font-bold rounded-2xl py-3 px-6 shadow-[0_4px_0_0_#cbd5e1] active:translate-y-1 active:shadow-none hover:bg-slate-200 transition-all uppercase tracking-wide border border-slate-200;
+}
+
+.btn-success {
+  @apply bg-success-500 text-white font-bold rounded-2xl py-3 px-6 shadow-[0_4px_0_0_#16a34a] active:translate-y-1 active:shadow-none hover:bg-success-400 transition-all uppercase tracking-wide;
+}
+
+.btn-danger {
+  @apply bg-danger-500 text-white font-bold rounded-2xl py-3 px-6 shadow-[0_4px_0_0_#dc2626] active:translate-y-1 active:shadow-none hover:bg-danger-400 transition-all uppercase tracking-wide;
+}
+
+.btn-icon {
+  @apply p-3 bg-white border-2 border-slate-200 text-slate-500 rounded-2xl hover:bg-slate-50 hover:border-slate-300 active:scale-95 transition-all;
+}
+
+/* Interactive Cards Options */
+.option-card {
+  @apply border-2 border-slate-200 bg-white rounded-2xl p-4 cursor-pointer hover:bg-slate-50 active:scale-95 hover:border-slate-300 transition-all;
+}
+.option-card.selected {
+  @apply border-primary-500 bg-primary-50 text-primary-700;
+}
+.option-card.correct {
+  @apply border-success-500 bg-success-50 text-success-700;
+}
+.option-card.incorrect {
+  @apply border-danger-500 bg-danger-50 text-danger-700;
+}
+
+/* Solid Forms */
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='number'],
+textarea,
+select {
+  @apply w-full bg-slate-100 border-2 border-slate-200 rounded-2xl px-4 py-3 text-slate-700 font-semibold outline-none transition-all;
+  appearance: none;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  @apply border-primary-500 bg-white shadow-[0_0_0_4px_rgba(59,130,246,0.1)];
+}
+label {
+  @apply block text-xs font-black text-slate-400 uppercase tracking-widest ml-1 mb-2;
+}
+::placeholder {
+  @apply text-slate-400 font-medium;
+}
+
+/* Path Nodes */
+.path-node {
+  @apply w-20 h-20 rounded-full flex items-center justify-center relative cursor-pointer z-10 mx-auto transition-transform hover:-translate-y-1;
+}
+.path-node.locked {
+  @apply bg-slate-200 text-slate-400 shadow-[0_6px_0_0_#cbd5e1];
+}
+.path-node.unlocked {
+  @apply bg-primary-500 text-white shadow-[0_6px_0_0_#1d4ed8];
+}
+.path-node.active {
+  @apply animate-pulse-ring;
+}
+.path-node:active {
+  @apply translate-y-[4px] shadow-none;
+}

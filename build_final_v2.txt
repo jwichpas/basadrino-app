@@ -1,0 +1,38 @@
+
+> basadrino-app@0.0.0 build C:\Docker\basadrino-app
+> nuxt build
+
+Ôöî  [36mBuilding Nuxt for production...[39m
+Ôöé
+ÔùÅ  [32mNuxt [1m4.4.2[22m[39m[90m (with [39m[90mNitro [1m2.13.2[22m[39m[90m, Vite [1m6.4.1[22m[39m[90m and Vue [1m3.6.0-beta.8[22m[39m[90m)[39m
+
+[@nuxt/supabase]  WARN  Missing supabase url, set it either in nuxt.config.ts or via env variable
+
+
+[@nuxt/supabase]  WARN  Missing supabase publishable key, set it either in nuxt.config.ts or via env variable
+
+Ôöé
+ÔùÅ  Nitro preset: [36mnode-server[39m
+
+[@nuxt/supabase]  WARN  Database types configured at "~/types/database.types.ts" but file not found at "C:/Docker/basadrino-app/types/database.types.ts". Using "Database = unknown".
+
+[36mÔä╣[39m Building client...
+[36mÔä╣[39m [36mvite v7.3.1 [32mbuilding client environment for production...[36m[39m
+
+ WARN  [plugin nuxt:module-preload-polyfill] Sourcemap is likely to be incorrect: a plugin (nuxt:module-preload-polyfill) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help
+
+[36mÔä╣[39m transforming...
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x2)
+
+[36mÔä╣[39m [32mÔ£ô[39m 102 modules transformed.
+
+ ERROR  Ô£ù Build failed in 1.67s
+
+Ôöé
+Ôûá  Nuxt build error: TSConfckParseError: [31m[vite:esbuild] parsing C:/Docker/basadrino-app/tsconfig.node.json failed: Error: ENOENT: no such file or directory, open 'C:\Docker\basadrino-app\tsconfig.node.json'[39m
+Ôöé  file: [36mC:/Docker/basadrino-app/middleware/auth.global.ts[39m
+ÔÇëELIFECYCLEÔÇë Command failed with exit code 1.

@@ -1,0 +1,198 @@
+
+> basadrino-app@0.0.0 build C:\Docker\basadrino-app
+> nuxt build
+
+Ôöî  [36mBuilding Nuxt for production...[39m
+Ôöé
+ÔùÅ  [32mNuxt [1m4.4.2[22m[39m[90m (with [39m[90mNitro [1m2.13.2[22m[39m[90m, Vite [1m6.4.1[22m[39m[90m and Vue [1m3.6.0-beta.8[22m[39m[90m)[39m
+
+[@nuxt/supabase]  WARN  Missing supabase url, set it either in nuxt.config.ts or via env variable
+
+
+[@nuxt/supabase]  WARN  Missing supabase publishable key, set it either in nuxt.config.ts or via env variable
+
+Ôöé
+ÔùÅ  Nitro preset: [36mnode-server[39m
+
+[@nuxt/supabase]  WARN  Database types configured at "~/types/database.types.ts" but file not found at "C:/Docker/basadrino-app/types/database.types.ts". Using "Database = unknown".
+
+[36mÔä╣[39m Building client...
+[36mÔä╣[39m [36mvite v7.3.1 [32mbuilding client environment for production...[36m[39m
+
+ WARN  [plugin nuxt:module-preload-polyfill] Sourcemap is likely to be incorrect: a plugin (nuxt:module-preload-polyfill) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help
+
+[36mÔä╣[39m transforming...
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x2)
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x3)
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x4)
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x5)
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x6)
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x7)
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x8)
+
+[36mÔä╣[39m [32mÔ£ô[39m 1993 modules transformed.
+[36mÔä╣[39m rendering chunks...
+[36mÔä╣[39m computing gzip size...
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[32mmanifest.json                       [39m[1m[2m  8.50 kB[22m[1m[22m[2m Ôöé gzip:   1.08 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[35m_nuxt/AboutView.ETPAdpJN.css        [39m[1m[2m  0.08 kB[22m[1m[22m[2m Ôöé gzip:   0.10 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[35m_nuxt/submit-question.BizumMzq.css  [39m[1m[2m  0.19 kB[22m[1m[22m[2m Ôöé gzip:   0.14 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[35m_nuxt/_subtopicId_.DrdKcJca.css     [39m[1m[2m  0.42 kB[22m[1m[22m[2m Ôöé gzip:   0.18 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[35m_nuxt/error-500.C3JwOCfZ.css        [39m[1m[2m  1.91 kB[22m[1m[22m[2m Ôöé gzip:   0.73 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[35m_nuxt/error-404.DZbocAdT.css        [39m[1m[2m  2.43 kB[22m[1m[22m[2m Ôöé gzip:   0.86 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[35m_nuxt/admin.DffsIch1.css            [39m[1m[2m  3.90 kB[22m[1m[22m[2m Ôöé gzip:   1.03 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[35m_nuxt/entry.Bks-YUx6.css            [39m[1m[2m 60.20 kB[22m[1m[22m[2m Ôöé gzip:  10.75 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/DlAUqK2U.js                   [39m[1m[2m  0.09 kB[22m[1m[22m[2m Ôöé gzip:   0.10 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/bOYwfho8.js                   [39m[1m[2m  0.12 kB[22m[1m[22m[2m Ôöé gzip:   0.13 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/sJCW-y4V.js                   [39m[1m[2m  0.15 kB[22m[1m[22m[2m Ôöé gzip:   0.15 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/BS6Hw0wE.js                   [39m[1m[2m  0.19 kB[22m[1m[22m[2m Ôöé gzip:   0.18 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/CEa9T5iA.js                   [39m[1m[2m  0.23 kB[22m[1m[22m[2m Ôöé gzip:   0.20 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/D3tMC2y6.js                   [39m[1m[2m  0.26 kB[22m[1m[22m[2m Ôöé gzip:   0.22 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/B1geh7HC.js                   [39m[1m[2m  0.35 kB[22m[1m[22m[2m Ôöé gzip:   0.26 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/DheOyj-L.js                   [39m[1m[2m  0.38 kB[22m[1m[22m[2m Ôöé gzip:   0.28 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/BHkukZtX.js                   [39m[1m[2m  0.41 kB[22m[1m[22m[2m Ôöé gzip:   0.26 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/DbmA4r1v.js                   [39m[1m[2m  0.44 kB[22m[1m[22m[2m Ôöé gzip:   0.24 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/CnwQ-SBG.js                   [39m[1m[2m  3.14 kB[22m[1m[22m[2m Ôöé gzip:   1.55 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/Bsc-pyWu.js                   [39m[1m[2m  3.50 kB[22m[1m[22m[2m Ôöé gzip:   1.57 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/CLRUTIPP.js                   [39m[1m[2m  3.80 kB[22m[1m[22m[2m Ôöé gzip:   1.71 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/ZvMyrK9a.js                   [39m[1m[2m  4.11 kB[22m[1m[22m[2m Ôöé gzip:   1.83 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/BH9xKWl-.js                   [39m[1m[2m  4.13 kB[22m[1m[22m[2m Ôöé gzip:   1.85 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/0CKl_6ft.js                   [39m[1m[2m  4.84 kB[22m[1m[22m[2m Ôöé gzip:   2.29 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/CyuksJrZ.js                   [39m[1m[2m  5.29 kB[22m[1m[22m[2m Ôöé gzip:   2.26 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/BLsorSpQ.js                   [39m[1m[2m  5.89 kB[22m[1m[22m[2m Ôöé gzip:   2.33 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/BJ3n0400.js                   [39m[1m[2m  6.91 kB[22m[1m[22m[2m Ôöé gzip:   2.59 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/Br3mqnlU.js                   [39m[1m[2m  9.44 kB[22m[1m[22m[2m Ôöé gzip:   3.64 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/a8ZcxNGE.js                   [39m[1m[2m 10.33 kB[22m[1m[22m[2m Ôöé gzip:   3.96 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/D2YLHpw6.js                   [39m[1m[2m 31.52 kB[22m[1m[22m[2m Ôöé gzip:   7.56 kB[22m
+[36mÔä╣[39m [2mnode_modules/.cache/nuxt/.nuxt/dist/client/[22m[36m_nuxt/DrVmGyCl.js                   [39m[1m[2m416.49 kB[22m[1m[22m[2m Ôöé gzip: 135.05 kB[22m
+[36mÔä╣[39m [32mÔ£ô built in 8.91s[39m
+[32mÔ£ö[39m Client built in 8952ms
+[36mÔä╣[39m Building server...
+[36mÔä╣[39m [36mvite v7.3.1 [32mbuilding ssr environment for production...[36m[39m
+[36mÔä╣[39m transforming...
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x2)
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x3)
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x4)
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x5)
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x6)
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x7)
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x8)
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x9)
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x10)
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x11)
+
+
+ WARN  [plugin @tailwindcss/vite:generate:build] Sourcemap is likely to be incorrect: a plugin (@tailwindcss/vite:generate:build) was used to transform files, but didn't generate a sourcemap for the transformation. Consult the plugin documentation for help (x12)
+
+[36mÔä╣[39m [32mÔ£ô[39m 204 modules transformed.
+[36mÔä╣[39m rendering chunks...
+[36mÔä╣[39m [32mÔ£ô built in 2.06s[39m
+[32mÔ£ö[39m Server built in 2076ms
+[90m[[90mnitro[90m][39m [32mÔ£ö[39m Generated public [36m.output/public[39m
+[90m[[90mnitro[90m][39m [36mÔä╣[39m Building Nuxt Nitro server (preset: [36mnode-server[39m, compatibility date: [36m2024-10-24[39m)
+(node:23184) [DEP0155] DeprecationWarning: Use of deprecated trailing slash pattern mapping "./" in the "exports" field module resolution of the package at C:\Docker\basadrino-app\node_modules\.pnpm\@nuxt+nitro-server@4.4.2_@b_5b9f44a3a0da0aef87c95484f43b4a55\node_modules\@vue\shared\package.json imported from C:\Docker\basadrino-app\node_modules\.pnpm\@nuxt+nitro-server@4.4.2_@b_5b9f44a3a0da0aef87c95484f43b4a55\node_modules\@nuxt\nitro-server\dist\runtime\templates\error-500.mjs. Mapping specifiers ending in "/" is no longer supported.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[90m[[90mnitro[90m][39m [32mÔ£ö[39m Nuxt Nitro server built
+[90m  Ôö£ÔöÇ .output/server/chunks/_/error-500.mjs (5.09 kB)[39m[90m (2.07 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/_/error-500.mjs.map (262 B)[39m[90m (202 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/_/nitro.mjs (176 kB)[39m[90m (44.2 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/_/nitro.mjs.map (4.92 kB)[39m[90m (997 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/_plugin-vue_export-helper-1tPrXgE0.mjs (254 B)[39m[90m (201 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/_plugin-vue_export-helper-1tPrXgE0.mjs.map (225 B)[39m[90m (169 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/_subtopicId_-DPbPbC7X.mjs (14.4 kB)[39m[90m (3.99 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/_subtopicId_-DPbPbC7X.mjs.map (199 B)[39m[90m (164 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/_subtopicId_-styles.B319SChW.mjs (715 B)[39m[90m (318 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/_subtopicId_-styles.B319SChW.mjs.map (326 B)[39m[90m (196 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/AboutView-CIGlYD0B.mjs (816 B)[39m[90m (458 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/AboutView-CIGlYD0B.mjs.map (193 B)[39m[90m (164 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/AboutView-styles.DJhyFBUr.mjs (323 B)[39m[90m (228 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/AboutView-styles.DJhyFBUr.mjs.map (317 B)[39m[90m (194 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/admin-Bnf20EyY.mjs (36.7 kB)[39m[90m (6.23 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/admin-Bnf20EyY.mjs.map (185 B)[39m[90m (157 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/admin-styles.BLpKaYWF.mjs (392 B)[39m[90m (237 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/admin-styles.BLpKaYWF.mjs.map (305 B)[39m[90m (190 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/client.precomputed.mjs (18.9 kB)[39m[90m (1.78 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/client.precomputed.mjs.map (188 B)[39m[90m (150 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/composables-SOXgZNu0.mjs (922 B)[39m[90m (420 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/composables-SOXgZNu0.mjs.map (197 B)[39m[90m (161 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/error-404-Cp9wMC2q.mjs (5.81 kB)[39m[90m (2.36 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/error-404-Cp9wMC2q.mjs.map (193 B)[39m[90m (161 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/error-404-styles.DNavvFO3.mjs (2.72 kB)[39m[90m (987 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/error-404-styles.DNavvFO3.mjs.map (317 B)[39m[90m (192 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/error-500-Bllo9UnE.mjs (5.03 kB)[39m[90m (2.1 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/error-500-Bllo9UnE.mjs.map (193 B)[39m[90m (161 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/error-500-styles.DWTHI2D0.mjs (2.19 kB)[39m[90m (860 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/error-500-styles.DWTHI2D0.mjs.map (317 B)[39m[90m (192 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/index-BsVpubp-.mjs (6.31 kB)[39m[90m (2.17 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/index-BsVpubp-.mjs.map (185 B)[39m[90m (155 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/index-CKM734dl.mjs (10.9 kB)[39m[90m (2.9 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/index-CKM734dl.mjs.map (185 B)[39m[90m (157 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/login-CFiwkQdE.mjs (4.68 kB)[39m[90m (1.79 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/login-CFiwkQdE.mjs.map (185 B)[39m[90m (157 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/practice-DDYC29xb.mjs (995 B)[39m[90m (428 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/practice-DDYC29xb.mjs.map (191 B)[39m[90m (159 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/QuestionManager-styles.1rBk2qle.mjs (4.07 kB)[39m[90m (1.12 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/QuestionManager-styles.1rBk2qle.mjs.map (335 B)[39m[90m (197 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/quiz-DJkdGWWy.mjs (5.82 kB)[39m[90m (2.08 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/quiz-DJkdGWWy.mjs.map (183 B)[39m[90m (157 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/register-DkO2Fb9K.mjs (5.95 kB)[39m[90m (2.04 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/register-DkO2Fb9K.mjs.map (191 B)[39m[90m (160 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/results-DuHSaqgo.mjs (7.74 kB)[39m[90m (2.47 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/results-DuHSaqgo.mjs.map (189 B)[39m[90m (157 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/server.mjs (183 kB)[39m[90m (44.1 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/server.mjs.map (383 B)[39m[90m (222 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/study-D991_zV4.mjs (9.17 kB)[39m[90m (2.66 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/study-D991_zV4.mjs.map (185 B)[39m[90m (157 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/styles.mjs (2.38 kB)[39m[90m (569 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/styles.mjs.map (164 B)[39m[90m (142 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/submit-question-styles.BJbeS8KA.mjs (487 B)[39m[90m (276 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/submit-question-styles.BJbeS8KA.mjs.map (335 B)[39m[90m (197 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/submit-question-ZFXaOX9F.mjs (12.4 kB)[39m[90m (3.43 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/build/submit-question-ZFXaOX9F.mjs.map (205 B)[39m[90m (165 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/routes/renderer.mjs (19.1 kB)[39m[90m (6.15 kB gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/routes/renderer.mjs.map (1.54 kB)[39m[90m (359 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/virtual/_virtual_spa-template.mjs (94 B)[39m[90m (100 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/chunks/virtual/_virtual_spa-template.mjs.map (90 B)[39m[90m (98 B gzip)[39m
+[90m  Ôö£ÔöÇ .output/server/index.mjs (1.67 kB)[39m[90m (737 B gzip)[39m
+[90m  ÔööÔöÇ .output/server/package.json (1.19 kB)[39m[90m (435 B gzip)[39m
+[36m╬ú Total size:[39m 3.9 MB (911 kB gzip)
+[90m[[90mnitro[90m][39m [32mÔ£ö[39m You can preview this build using [36mnode .output/server/index.mjs[39m
+Ôöé
+Ôöö  Ô£¿ Build complete!
